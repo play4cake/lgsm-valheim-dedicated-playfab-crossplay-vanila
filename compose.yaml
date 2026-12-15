@@ -1,0 +1,29 @@
+# Valheim dedicated server (LinuxGSM) for Docker.
+# Settings come from .env (docker compose reads it automatically).
+# First run:  sudo ./setup.sh  &&  docker compose up -d
+
+services:
+  valheim:
+    image: ${IMAGE:-docker.io/gameservermanagers/gameserver:vh}
+    container_name: ${CONTAINER_NAME:-lgsm-valheim}
+    restart: unless-stopped
+    ports:
+      - "${PORT:-2456}-${PORT_LAST:-2458}:${PORT:-2456}-${PORT_LAST:-2458}/udp"
+    volumes:
+      - ${DATA_DIR:-./data}:/data
+    # The entrypoint runs "vhserver stop" on SIGTERM; give the world time to save
+    stop_grace_period: 2m
+    logging:
+      driver: json-file
+      options:
+        max-size: "2m"
+        max-file: "5"
+    healthcheck:
+      # The image's own healthcheck ("vhserver monitor") can hang with crossplay on,
+      # so we only check that the server process is alive and not a zombie.
+      test: ["CMD-SHELL", "pgrep -f '[v]alheim_server' | xargs -r ps -o stat= -p | grep -qv Z"]
+      interval: 90s
+      timeout: 10s
+      # first start downloads the game (~2 GB)
+      start_period: 15m
+      retries: 4

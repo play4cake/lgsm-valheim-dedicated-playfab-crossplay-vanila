@@ -1,0 +1,62 @@
+##################################
+# LinuxGSM config for Valheim (vhserver).
+# Rendered by setup.sh from .env. Edit .env and run setup.sh again,
+# don't edit the rendered file by hand: it is overwritten every time.
+# Docs: https://docs.linuxgsm.com/configuration/start-parameters
+##################################
+
+## Server
+# Name in the server list
+servername="@SERVER_NAME@"
+# Join password: 5 characters or more, must not be part of the server name
+serverpassword="@SERVER_PASSWORD@"
+# Leave 0.0.0.0 inside a container
+ip="0.0.0.0"
+# Game port. The server also uses port+1 (query) and port+2 (crossplay)
+port="@PORT@"
+# World file name (saved as <worldname>.db / .fwl)
+worldname="@WORLD_NAME@"
+# 1 = show in the public list, 0 = hidden (join by IP or join code)
+public="@PUBLIC@"
+# Where worlds are saved
+savedir="$HOME/.config/unity3d/IronGate/Valheim"
+# Extra log file (empty = off, console log is kept by LinuxGSM anyway)
+logFile=""
+# Autosave interval, seconds
+saveinterval="@SAVE_INTERVAL@"
+# World backups made by the game itself
+backups="@BACKUPS@"
+backupshort="@BACKUP_SHORT@"
+backuplong="@BACKUP_LONG@"
+# Unique id if you run more than one server on the host
+instanceid="1"
+# World modifiers (same as "Custom" in the world menu)
+worldmodifiers="@WORLD_MODIFIERS@"
+# 1 = crossplay through PlayFab (Steam + Xbox/Game Pass/Microsoft Store), 0 = Steam only
+crossplay="@CROSSPLAY@"
+# Valheim only checks that "-crossplay" is present, its value is ignored, so the flag is added only for 1
+crossplayflag="@CROSSPLAY_FLAG@"
+
+startparameters="-name '${servername}' -password ${serverpassword} -port ${port} -world ${worldname} -public ${public} -savedir '${savedir}' -saveinterval ${saveinterval} -backups ${backups} -backupshort ${backupshort} -backuplong ${backuplong} ${crossplayflag} -instanceid ${instanceid} ${logFile:+ -logFile '${logFile}'} ${worldmodifiers:+ ${worldmodifiers}}"
+
+## LinuxGSM
+stats="off"
+displayip="0.0.0.0"
+# Update the game on every start (plus the hourly update check inside the image)
+updateonstart="on"
+consolelogging="on"
+logdays="@LOG_DAYS@"
+querydelay="@QUERY_DELAY@"
+ansi="on"
+sleeptime="0.5"
+steammaster="true"
+
+## Query
+# With crossplay the server does not answer Steam (A2S) queries, it registers in PlayFab instead
+querymode="1"
+querytype="PlayFab"
+
+## Game details, do not edit
+gamename="Valheim"
+engine="unity3d"
+glibc="2.29"

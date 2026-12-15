@@ -1,0 +1,9 @@
+# real settings (passwords) stay local
+.env
+# server files, worlds, logs
+data/
+# editor and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

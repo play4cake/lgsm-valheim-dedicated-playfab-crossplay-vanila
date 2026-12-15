@@ -1,0 +1,35 @@
+# Podman Quadlet unit for the Valheim server.
+# setup.sh --podman renders it to /etc/containers/systemd/@CONTAINER_NAME@.container
+# and systemd turns it into @CONTAINER_NAME@.service.
+
+[Unit]
+Description=Valheim dedicated server (LinuxGSM, @SERVER_NAME@)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+ContainerName=@CONTAINER_NAME@
+Image=@IMAGE@
+# podman auto-update pulls a newer image and rolls back if it doesn't become healthy
+AutoUpdate=registry
+Notify=healthy
+PublishPort=@PORT@-@PORT_LAST@:@PORT@-@PORT_LAST@/udp
+Volume=@DATA_DIR@:/data:Z
+# The image's own healthcheck ("vhserver monitor") can hang with crossplay on,
+# so we only check that the server process is alive and not a zombie.
+HealthCmd=pgrep -f '[v]alheim_server' | xargs -r ps -o stat= -p | grep -qv Z
+HealthInterval=90s
+HealthTimeout=10s
+HealthStartPeriod=60s
+HealthRetries=4
+# The entrypoint runs "vhserver stop" on SIGTERM; give the world time to save
+StopTimeout=120
+LogDriver=journald
+
+[Service]
+Restart=always
+# First start downloads the game (~2 GB) before the server process appears
+TimeoutStartSec=3600
+
+[Install]
+WantedBy=multi-user.target
