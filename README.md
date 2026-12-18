@@ -8,6 +8,7 @@
   <img src="https://img.shields.io/badge/Docker-ready-2496ed?logo=docker&logoColor=white" alt="Docker">
   <img src="https://img.shields.io/badge/Podman-Quadlet-892ca0?logo=podman&logoColor=white" alt="Podman">
   <img src="https://img.shields.io/badge/crossplay-PlayFab-3fd6a6" alt="Crossplay">
+  <img src="https://img.shields.io/badge/Steam_achievements-work-2ea44f?logo=steam&logoColor=white" alt="Steam achievements work">
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
 </p>
 
@@ -43,6 +44,7 @@ No mods, pure vanilla game. These are the same settings we use on our own server
 ## ✨ What you get
 
 - 🎮 **Crossplay.** Steam, Xbox, Game Pass and Microsoft Store players join the same world with a 6-digit join code.
+- 🏆 **Achievements work.** The world preset is tested on our own server: Steam achievements keep counting with it.
 - 🔄 **Always up to date.** LinuxGSM updates the game on every start and checks for updates every hour.
 - 💾 **Saves you can trust.** Autosave every hour, 4 game backups, and the world is saved properly when the container stops.
 - 🩺 **Health check that works.** The stock check can hang with crossplay on, so we check that the server process is alive.
@@ -67,6 +69,10 @@ A clean new world is created on the first start. Defaults:
 | 🐺 Raids | less, based on players |
 | 🌀 Portals | casual (everything can go through) |
 | 🔨 Building | no build cost |
+
+🏆 **This preset is tested and does not turn off Steam achievements.** We play with it on our own server
+(Valheim 1.0, December 2026): achievement progress keeps counting, *no build cost* included.
+Console cheats (`devcommands`) are a different story: they do turn achievements off for that character and world.
 
 Don't like it? Change `WORLD_MODIFIERS` in `.env` or remove it to play the normal game.
 
@@ -199,6 +205,7 @@ Not affiliated with Iron Gate or Coffee Stain. Our own files are under the [MIT 
 ## ✨ Что внутри
 
 - 🎮 **Кроссплей.** Игроки Steam, Xbox, Game Pass и Microsoft Store заходят в один мир по 6-значному коду.
+- 🏆 **Ачивки работают.** Пресет мира проверен на нашем сервере: с ним ачивки Steam засчитываются.
 - 🔄 **Всегда свежая версия.** LinuxGSM обновляет игру при каждом старте и проверяет обновления раз в час.
 - 💾 **Надёжные сохранения.** Автосейв раз в час, 4 резервные копии игры, мир сохраняется при остановке контейнера.
 - 🩺 **Рабочая проверка здоровья.** Стандартная проверка зависает при кроссплее, поэтому мы смотрим, жив ли процесс сервера.
@@ -223,6 +230,10 @@ Not affiliated with Iron Gate or Coffee Stain. Our own files are under the [MIT 
 | 🐺 Набеги | реже, по игрокам |
 | 🌀 Порталы | лёгкие (проходит всё) |
 | 🔨 Строительство | без затрат |
+
+🏆 **Пресет проверен и не отключает ачивки Steam.** Мы играем с ним на своём сервере
+(Valheim 1.0, декабрь 2026): прогресс ачивок засчитывается, в том числе со *строительством без затрат*.
+Консольные читы (`devcommands`) — другое дело: они отключают ачивки для этого персонажа и мира.
 
 Не нравится? Поменяйте `WORLD_MODIFIERS` в `.env` или удалите строку, чтобы играть в обычную игру.
 
