@@ -12,6 +12,14 @@
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
 </p>
 
+<p align="center">
+  <img src="docs/badges/join-code.svg" alt="Join by a 6-digit code or by IP">
+  <img src="docs/badges/saves.svg" alt="The world is saved every hour, 4 backups">
+  <img src="docs/badges/auto-update.svg" alt="LinuxGSM updates the game on every start">
+  <img src="docs/badges/health-check.svg" alt="Health check of the game process">
+  <img src="docs/badges/languages.svg" alt="Documentation in English and Russian">
+</p>
+
 <a id="contents"></a>
 
 ## 📖 Contents · Содержание
@@ -41,6 +49,14 @@ works with Docker or Podman, and has crossplay on: Steam and Xbox / Game Pass pl
 
 No mods, pure vanilla game. These are the same settings we use on our own server.
 
+| | At a glance |
+| --- | --- |
+| 🎮 Who can join | Steam players by IP, Steam, Xbox, Game Pass and Microsoft Store players by a 6-digit code |
+| 🌍 World | a new one on the first start, or your own; difficulty and world modifiers are set in `.env` |
+| 💾 Saves | every hour and when the container stops, plus 4 backups made by the game |
+| 🐳 Runs on | LinuxGSM image `gameserver:vh` with Docker compose, `docker run`, `podman run` or Podman Quadlet |
+| 📦 Needs | 2 CPU cores, 4 GB of RAM, about 5 GB of disk, UDP 2456–2458 |
+
 <a id="en-what-you-get"></a>
 ## ✨ What you get
 
@@ -53,6 +69,8 @@ No mods, pure vanilla game. These are the same settings we use on our own server
 - ⚙️ **One settings file.** Everything is in `.env`. `setup.sh` turns it into the LinuxGSM config.
 
 <p align="center"><img src="docs/lgsm-details.png" alt="vhserver details" width="100%"></p>
+
+<p align="center"><img src="docs/how-it-works.png" alt="How it works: setup.sh turns .env and the templates into the LinuxGSM config, the container runs the vanilla Valheim server from the data folder, Steam players join by IP and crossplay players by a code through PlayFab" width="100%"></p>
 
 <a id="en-world-settings"></a>
 ## 🌍 World settings
@@ -70,6 +88,8 @@ A clean new world is created on the first start. Defaults:
 | 🐺 Raids | less, based on players |
 | 🌀 Portals | casual (everything can go through) |
 | 🔨 Building | no build cost |
+
+<p align="center"><img src="docs/world-preset.png" alt="The world preset: combat hard, death penalty casual, resources more, raids less, portals casual, raids by player, free building, with the server flag of each setting" width="100%"></p>
 
 🏆 **This preset is tested and does not turn off Steam achievements.** We play with it on our own server
 (Valheim 1.0, December 2026): achievement progress keeps counting, *no build cost* included.
@@ -104,6 +124,8 @@ Watch it:
 docker compose logs -f
 docker exec -it -u linuxgsm lgsm-valheim ./vhserver details
 ```
+
+<p align="center"><img src="docs/terminal-setup.svg" alt="Animated terminal: setup.sh writes the config and prints the ports, docker compose starts the server, the join code is found in the log" width="100%"></p>
 
 <a id="en-start-with-podman"></a>
 ## 🦭 Start with Podman
@@ -144,6 +166,8 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-valheim}" --restart unless-stopped 
 <a id="en-how-to-join"></a>
 ## 🔗 How to join
 
+<p align="center"><img src="docs/how-to-join.png" alt="Two ways to join: by IP 203.0.113.10:2456 from Steam, or by a 6-digit crossplay code from the log of the server" width="100%"></p>
+
 - **Steam, by IP:** in the game choose *Join game → Join IP* and enter `your.server.ip:2456`.
 - **Crossplay, by code:** find the join code in the log and share it with your friends:
 
@@ -176,11 +200,14 @@ After a change: `sudo ./setup.sh`, then restart the container.
 <a id="en-backups-and-your-own-world"></a>
 ## 💾 Backups and your own world
 
+<p align="center"><img src="docs/saves.png" alt="The world is saved every hour; the game keeps 4 backups, the newest after 2 hours and older ones 12 hours apart; when the container stops, LinuxGSM stops the server and the world is saved" width="100%"></p>
+
 Worlds live in `data/.config/unity3d/IronGate/Valheim/worlds_local/`.
 
-- 📤 **Back up:** stop the server and copy `<WORLD_NAME>.db` and `<WORLD_NAME>.fwl`.
-- 📥 **Bring your own world:** stop the server, put your `.db` and `.fwl` there, set `WORLD_NAME` to the
-  file name without the extension, run `sudo ./setup.sh` and start again.
+- 📤 **Back up:** stop the server and copy the whole `<WORLD_NAME>/` folder: since Valheim 1.0 a world is a folder
+  with many files. A world from an older version is two files, `<WORLD_NAME>.db` and `<WORLD_NAME>.fwl`.
+- 📥 **Bring your own world:** stop the server, put your world folder there (or `.db` and `.fwl` of an older world), set
+  `WORLD_NAME` to the folder name (or the file name without the extension), run `sudo ./setup.sh` and start again.
 - 🗂️ The game also keeps its own backups in the same folder (`BACKUPS`, every 2 and 12 hours).
 
 <a id="en-useful-commands"></a>
@@ -224,6 +251,14 @@ Not affiliated with Iron Gate or Coffee Stain. Our own files are under the [MIT 
 
 Без модов, чистая ванильная игра. Это те же настройки, что стоят на нашем сервере.
 
+| | Коротко |
+| --- | --- |
+| 🎮 Кто может зайти | игроки Steam по IP; игроки Steam, Xbox, Game Pass и Microsoft Store по 6-значному коду |
+| 🌍 Мир | новый при первом старте или свой; сложность и модификаторы мира задаются в `.env` |
+| 💾 Сохранения | раз в час и при остановке контейнера, плюс 4 резервные копии от самой игры |
+| 🐳 Где работает | образ LinuxGSM `gameserver:vh`: Docker compose, `docker run`, `podman run` или Podman Quadlet |
+| 📦 Что нужно | 2 ядра, 4 ГБ памяти, около 5 ГБ на диске, UDP 2456–2458 |
+
 <a id="ru-what-you-get"></a>
 ## ✨ Что внутри
 
@@ -236,6 +271,8 @@ Not affiliated with Iron Gate or Coffee Stain. Our own files are under the [MIT 
 - ⚙️ **Один файл настроек.** Всё в `.env`. `setup.sh` сам делает из него конфиг LinuxGSM.
 
 <p align="center"><img src="docs/lgsm-details.png" alt="vhserver details" width="100%"></p>
+
+<p align="center"><img src="docs/how-it-works.png" alt="Как устроено: setup.sh делает из .env и шаблонов конфиг LinuxGSM, контейнер запускает ванильный сервер Valheim из папки данных, игроки Steam заходят по IP, кроссплей — по коду через PlayFab" width="100%"></p>
 
 <a id="ru-world-settings"></a>
 ## 🌍 Настройки мира
@@ -253,6 +290,8 @@ Not affiliated with Iron Gate or Coffee Stain. Our own files are under the [MIT 
 | 🐺 Набеги | реже, по игрокам |
 | 🌀 Порталы | лёгкие (проходит всё) |
 | 🔨 Строительство | без затрат |
+
+<p align="center"><img src="docs/world-preset.png" alt="Пресет мира: сложные бои, лёгкий штраф за смерть, больше ресурсов, реже набеги, лёгкие порталы, набеги по игрокам, бесплатное строительство; под каждой настройкой её флаг" width="100%"></p>
 
 🏆 **Пресет проверен и не отключает ачивки Steam.** Мы играем с ним на своём сервере
 (Valheim 1.0, декабрь 2026): прогресс ачивок засчитывается, в том числе со *строительством без затрат*.
@@ -287,6 +326,8 @@ docker compose up -d
 docker compose logs -f
 docker exec -it -u linuxgsm lgsm-valheim ./vhserver details
 ```
+
+<p align="center"><img src="docs/terminal-setup.svg" alt="Анимированный терминал: setup.sh пишет конфиг и показывает порты, docker compose запускает сервер, код для входа находится в логе" width="100%"></p>
 
 <a id="ru-start-with-podman"></a>
 ## 🦭 Запуск в Podman
@@ -327,6 +368,8 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-valheim}" --restart unless-stopped 
 <a id="ru-how-to-join"></a>
 ## 🔗 Как подключиться
 
+<p align="center"><img src="docs/how-to-join.png" alt="Два способа войти: из Steam по IP 203.0.113.10:2456 или по 6-значному коду кроссплея из лога сервера" width="100%"></p>
+
 - **Steam, по IP:** в игре *Присоединиться → Подключиться по IP*, адрес `ip.вашего.сервера:2456`.
 - **Кроссплей, по коду:** найдите код в логе и отправьте друзьям:
 
@@ -359,11 +402,14 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-valheim}" --restart unless-stopped 
 <a id="ru-backups-and-your-own-world"></a>
 ## 💾 Резервные копии и свой мир
 
+<p align="center"><img src="docs/saves.png" alt="Мир сохраняется раз в час; игра держит 4 резервные копии: самая новая через 2 часа, старые с шагом 12 часов; при остановке контейнера LinuxGSM останавливает сервер и мир сохраняется" width="100%"></p>
+
 Миры лежат в `data/.config/unity3d/IronGate/Valheim/worlds_local/`.
 
-- 📤 **Сделать копию:** остановите сервер и скопируйте `<WORLD_NAME>.db` и `<WORLD_NAME>.fwl`.
-- 📥 **Принести свой мир:** остановите сервер, положите туда свои `.db` и `.fwl`, впишите в `WORLD_NAME`
-  имя файла без расширения, запустите `sudo ./setup.sh` и стартуйте снова.
+- 📤 **Сделать копию:** остановите сервер и скопируйте всю папку `<WORLD_NAME>/`: с Valheim 1.0 мир — это папка
+  со множеством файлов. Мир старой версии — два файла, `<WORLD_NAME>.db` и `<WORLD_NAME>.fwl`.
+- 📥 **Принести свой мир:** остановите сервер, положите туда папку своего мира (или `.db` и `.fwl` старого мира), впишите
+  в `WORLD_NAME` имя папки (или имя файла без расширения), запустите `sudo ./setup.sh` и стартуйте снова.
 - 🗂️ Игра сама хранит копии в той же папке (`BACKUPS`, каждые 2 и 12 часов).
 
 <a id="ru-useful-commands"></a>
