@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="20" viewBox="0 0 110 20" role="img" aria-label="The world is saved every hour, 4 backups">
+  <title>The world is saved every hour, 4 backups</title>
+  <rect width="22" height="20" fill="#231b4a"/>
+  <rect x="22" width="88" height="20" fill="#2ea043"/>
+  <path d="M5 5 H14 L17 8 V15.5 H5 Z" fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 5 V8.4 H13 V5 M8 15.5 V11.5 H14 V15.5" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+  <text x="66.0" y="14" font-family="DejaVu Sans, Verdana, Noto Sans, sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" textLength="74" lengthAdjust="spacingAndGlyphs">hourly saves</text>
+</svg>

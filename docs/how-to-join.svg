@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="520" viewBox="0 0 1280 520">
+  <!-- How to join: README.md; ports from .env.example. Address and code are examples -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#120f26"/><stop offset="0.6" stop-color="#1a1538"/><stop offset="1" stop-color="#241d4d"/></linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2157"/><stop offset="1" stop-color="#211a47"/></linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#30276a"/><stop offset="1" stop-color="#2a2159"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2159"/><stop offset="1" stop-color="#231b4a"/></linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fd6a6"/><stop offset="1" stop-color="#2f6f8f"/></linearGradient>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1.2" fill="#b9a8ff" opacity="0.12"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000000" flood-opacity="0.45"/></filter>
+    <marker id="m5ee6a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#5ee6a0"/></marker>
+    <marker id="m7cc4ff" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#7cc4ff"/></marker>
+    
+  </defs>
+  <rect width="1280" height="520" rx="16" fill="url(#bg)"/>
+  <rect width="1280" height="520" rx="16" fill="url(#dots)"/>
+  <g font-family="DejaVu Sans, Noto Sans, sans-serif" fill="#f1eeff">
+<text x="40" y="48" font-size="26" fill="#ffffff" font-weight="bold">Two ways to join</text>
+<rect x="40" y="58" width="120" height="3" rx="1.5" fill="url(#hdr)"/>
+<text x="40" y="84" font-size="14" fill="#a99be0">address and code are examples · the code changes after every restart</text>
+<rect x="30" y="104" width="600" height="388" rx="13" fill="url(#card)" stroke="#5ee6a0" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="48" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🎮</tspan></text>
+<text x="82" y="136" font-size="17" fill="#ffffff" font-weight="bold">Steam, by IP</text>
+<text x="82" y="155" font-size="12" fill="#a99be0">the port must be open and forwarded</text>
+<rect x="48" y="176" width="564" height="66" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="74" cy="209" r="11" fill="#5ee6a0"/>
+<text x="74" y="213.5" font-size="12" fill="#120f26" font-weight="bold" text-anchor="middle">1</text>
+<text x="100" y="204" font-size="14.5" fill="#ffffff" font-weight="bold">Open the join window</text>
+<text x="100" y="225" font-size="12.5" fill="#c8bdf2">Join game → Join IP</text>
+<path d="M330 242 V255" fill="none" stroke="#5ee6a0" stroke-width="2" marker-end="url(#m5ee6a0)"/>
+<rect x="48" y="256" width="564" height="66" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="74" cy="289" r="11" fill="#5ee6a0"/>
+<text x="74" y="293.5" font-size="12" fill="#120f26" font-weight="bold" text-anchor="middle">2</text>
+<text x="100" y="284" font-size="14.5" fill="#ffffff" font-weight="bold">Enter the address of the server</text>
+<text x="100" y="305" font-size="12.5" fill="#ffe08a" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">203.0.113.10:2456</text>
+<path d="M330 322 V335" fill="none" stroke="#5ee6a0" stroke-width="2" marker-end="url(#m5ee6a0)"/>
+<rect x="48" y="336" width="564" height="66" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="74" cy="369" r="11" fill="#5ee6a0"/>
+<text x="74" y="373.5" font-size="12" fill="#120f26" font-weight="bold" text-anchor="middle">3</text>
+<text x="100" y="364" font-size="14.5" fill="#ffffff" font-weight="bold">Enter the server password</text>
+<text x="100" y="385" font-size="12.5" fill="#c8bdf2">SERVER_PASSWORD from .env</text>
+<text x="50" y="456" font-size="12.5" fill="#a99be0">UDP 2456, 2457 and 2458 · with CROSSPLAY=0 the server is Steam only</text>
+<rect x="650" y="104" width="600" height="388" rx="13" fill="url(#card)" stroke="#7cc4ff" stroke-opacity="0.85" filter="url(#sh)"/>
+<text x="668" y="138" font-size="20" fill="#c8bdf2"><tspan font-family="Noto Color Emoji, sans-serif">🌐</tspan></text>
+<text x="702" y="136" font-size="17" fill="#ffffff" font-weight="bold">Crossplay, by code</text>
+<text x="702" y="155" font-size="12" fill="#a99be0">Steam, Xbox, Game Pass, Microsoft Store</text>
+<rect x="668" y="176" width="564" height="66" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="694" cy="209" r="11" fill="#7cc4ff"/>
+<text x="694" y="213.5" font-size="12" fill="#120f26" font-weight="bold" text-anchor="middle">1</text>
+<text x="720" y="204" font-size="14.5" fill="#ffffff" font-weight="bold">Find the code in the log of the server</text>
+<text x="720" y="225" font-size="12.5" fill="#ffe08a" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve">grep -h "join code" data/log/console/vhserver-console.log</text>
+<path d="M950 242 V255" fill="none" stroke="#7cc4ff" stroke-width="2" marker-end="url(#m7cc4ff)"/>
+<rect x="668" y="256" width="564" height="66" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="694" cy="289" r="11" fill="#7cc4ff"/>
+<text x="694" y="293.5" font-size="12" fill="#120f26" font-weight="bold" text-anchor="middle">2</text>
+<text x="720" y="284" font-size="14.5" fill="#ffffff" font-weight="bold">Send it to your friends</text>
+<text x="720" y="305" font-size="12.5" fill="#c8bdf2"></text>
+<path d="M950 322 V335" fill="none" stroke="#7cc4ff" stroke-width="2" marker-end="url(#m7cc4ff)"/>
+<rect x="668" y="336" width="564" height="66" rx="10" fill="url(#blk)" stroke="#3a3170" stroke-opacity="1"/>
+<circle cx="694" cy="369" r="11" fill="#7cc4ff"/>
+<text x="694" y="373.5" font-size="12" fill="#120f26" font-weight="bold" text-anchor="middle">3</text>
+<text x="720" y="364" font-size="14.5" fill="#ffffff" font-weight="bold">Enter the code and the server password</text>
+<text x="720" y="385" font-size="12.5" fill="#c8bdf2">SERVER_PASSWORD from .env</text>
+<text x="670" y="456" font-size="12.5" fill="#a99be0">With crossplay on, the server does not answer Steam queries: some sites show it offline</text>
+<rect x="938" y="265" width="27" height="46" rx="7" fill="#0f0c1f" stroke="#7cc4ff" stroke-opacity="1"/>
+<text x="951.5" y="296" font-size="20" fill="#ffffff" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" text-anchor="middle">4</text>
+<rect x="972" y="265" width="27" height="46" rx="7" fill="#0f0c1f" stroke="#7cc4ff" stroke-opacity="1"/>
+<text x="985.5" y="296" font-size="20" fill="#ffffff" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" text-anchor="middle">8</text>
+<rect x="1006" y="265" width="27" height="46" rx="7" fill="#0f0c1f" stroke="#7cc4ff" stroke-opacity="1"/>
+<text x="1019.5" y="296" font-size="20" fill="#ffffff" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" text-anchor="middle">2</text>
+<rect x="1040" y="265" width="27" height="46" rx="7" fill="#0f0c1f" stroke="#7cc4ff" stroke-opacity="1"/>
+<text x="1053.5" y="296" font-size="20" fill="#ffffff" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" text-anchor="middle">9</text>
+<rect x="1074" y="265" width="27" height="46" rx="7" fill="#0f0c1f" stroke="#7cc4ff" stroke-opacity="1"/>
+<text x="1087.5" y="296" font-size="20" fill="#ffffff" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" text-anchor="middle">1</text>
+<rect x="1108" y="265" width="27" height="46" rx="7" fill="#0f0c1f" stroke="#7cc4ff" stroke-opacity="1"/>
+<text x="1121.5" y="296" font-size="20" fill="#ffffff" font-weight="bold" font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" xml:space="preserve" text-anchor="middle">3</text>
+  </g>
+</svg>
