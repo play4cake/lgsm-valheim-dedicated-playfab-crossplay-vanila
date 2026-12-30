@@ -1,6 +1,9 @@
-# Podman Quadlet unit for the Valheim server.
-# setup.sh --podman renders it to /etc/containers/systemd/@CONTAINER_NAME@.container
-# and systemd turns it into @CONTAINER_NAME@.service.
+# EN: Podman Quadlet unit for the Valheim server.
+#   setup.sh --podman renders it to /etc/containers/systemd/@CONTAINER_NAME@.container
+#   and systemd turns it into @CONTAINER_NAME@.service.
+# RU: Юнит Podman Quadlet для сервера Valheim.
+#   setup.sh --podman создаёт из него /etc/containers/systemd/@CONTAINER_NAME@.container,
+#   а systemd превращает его в @CONTAINER_NAME@.service.
 
 [Unit]
 Description=Valheim dedicated server (LinuxGSM, @SERVER_NAME@)
@@ -10,25 +13,30 @@ After=network-online.target
 [Container]
 ContainerName=@CONTAINER_NAME@
 Image=@IMAGE@
-# podman auto-update pulls a newer image and rolls back if it doesn't become healthy
+# EN: podman auto-update pulls a newer image and rolls back if it doesn't become healthy
+# RU: podman auto-update скачивает новый образ и откатывается, если контейнер не стал healthy
 AutoUpdate=registry
 Notify=healthy
 PublishPort=@PORT@-@PORT_LAST@:@PORT@-@PORT_LAST@/udp
 Volume=@DATA_DIR@:/data:Z
-# The image's own healthcheck ("vhserver monitor") can hang with crossplay on,
-# so we only check that the server process is alive and not a zombie.
+# EN: The image's own healthcheck ("vhserver monitor") can hang with crossplay on,
+#   so we only check that the server process is alive and not a zombie.
+# RU: Встроенная в образ проверка ("vhserver monitor") может зависнуть с включённым кроссплеем,
+#   поэтому проверяем только, что процесс сервера жив и это не зомби.
 HealthCmd=pgrep -f '[v]alheim_server' | xargs -r ps -o stat= -p | grep -qv Z
 HealthInterval=90s
 HealthTimeout=10s
 HealthStartPeriod=60s
 HealthRetries=4
-# The entrypoint runs "vhserver stop" on SIGTERM; give the world time to save
+# EN: The entrypoint runs "vhserver stop" on SIGTERM; give the world time to save
+# RU: По SIGTERM контейнер выполняет "vhserver stop"; дайте миру время сохраниться
 StopTimeout=120
 LogDriver=journald
 
 [Service]
 Restart=always
-# First start downloads the game (~2 GB) before the server process appears
+# EN: First start downloads the game (~2 GB) before the server process appears
+# RU: При первом запуске скачивается игра (~2 ГБ), и только потом появляется процесс сервера
 TimeoutStartSec=3600
 
 [Install]
