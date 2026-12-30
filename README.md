@@ -111,10 +111,13 @@ Don't like it? Change `WORLD_MODIFIERS` in `.env` or remove it to play the norma
 git clone https://github.com/play4cake/lgsm-valheim-dedicated-playfab-crossplay-vanila.git valheim
 cd valheim
 cp .env.example .env
-nano .env                 # set your server name and password
-sudo ./setup.sh           # creates ./data and the LinuxGSM config
+nano .env
+sudo ./setup.sh
 docker compose up -d
 ```
+
+- In `.env` set your server name and password.
+- `setup.sh` creates `./data` and the LinuxGSM config.
 
 The first start downloads the game (about 2 GB). Give it 5–10 minutes.
 
@@ -132,10 +135,13 @@ docker exec -it -u linuxgsm lgsm-valheim ./vhserver details
 
 ```bash
 cp .env.example .env
-nano .env                 # set DATA_DIR to an absolute path, for example /opt/valheim
-sudo ./setup.sh --podman  # also installs /etc/containers/systemd/lgsm-valheim.container
+nano .env
+sudo ./setup.sh --podman
 sudo systemctl start lgsm-valheim
 ```
+
+- In `.env` set the name and password. For `DATA_DIR` an absolute path is best, for example `/opt/valheim`.
+- `setup.sh --podman` also installs `/etc/containers/systemd/lgsm-valheim.container`.
 
 The server starts again after a reboot on its own. Logs: `journalctl -u lgsm-valheim -f`.
 
@@ -146,11 +152,11 @@ Image updates: `sudo podman auto-update`. If the new image doesn't become health
 
 `podman compose up -d` works with the same `compose.yaml` (Podman needs `podman-compose` or the Docker compose plugin for that).
 
-No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are, and the first line loads `.env` into your shell:
+No compose at all? This is the same container in one command. `.env` and `setup.sh` stay as they are:
 
 ```bash
-sudo ./setup.sh           # creates ./data and the LinuxGSM config, as above
-set -a; . ./.env; set +a      # the same .env as for compose
+sudo ./setup.sh
+set -a; . ./.env; set +a
 docker run -d --name "${CONTAINER_NAME:-lgsm-valheim}" --restart unless-stopped \
   -p "${PORT:-2456}-${PORT_LAST:-2458}:${PORT:-2456}-${PORT_LAST:-2458}/udp" \
   -v "$(readlink -m "${DATA_DIR:-./data}"):/data" \
@@ -159,6 +165,11 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-valheim}" --restart unless-stopped 
   --stop-timeout 120 --log-opt max-size=2m --log-opt max-file=5 \
   "${IMAGE:-docker.io/gameservermanagers/gameserver:vh}"
 ```
+
+- `setup.sh` creates `./data` and the LinuxGSM config, as above.
+- `set -a; . ./.env; set +a` loads the same `.env` that compose uses into your shell.
+
+Podman, logs and updates:
 
 - 🦭 **Podman:** the same command with `sudo podman run`. On SELinux systems (Fedora, RHEL, Rocky) write `/data:Z` instead of `/data`. After a reboot a `podman run` container starts again only with `podman-restart.service` turned on, so for a server the Quadlet unit above is better.
 - 📜 Logs: `docker logs -f lgsm-valheim`. Stop and remove: `docker rm -f lgsm-valheim` (the game stays in `DATA_DIR`). Update the image: `docker pull` the same image, `docker rm -f lgsm-valheim` and run the command again.
@@ -221,7 +232,7 @@ Worlds live in `data/.config/unity3d/IronGate/Valheim/worlds_local/`.
 | `./vhserver console` | Server console, leave with Ctrl+B then D |
 
 Run them inside the container: `docker exec -it -u linuxgsm lgsm-valheim <command>`
-(Podman: `podman exec -it -u linuxgsm lgsm-valheim <command>`).
+(Podman: `sudo podman exec -it -u linuxgsm lgsm-valheim <command>`).
 
 <a id="en-problems"></a>
 ## ❓ Problems
@@ -295,7 +306,7 @@ Not affiliated with Iron Gate or Coffee Stain. Our own files are under the [MIT 
 
 🏆 **Пресет проверен и не отключает ачивки Steam.** Мы играем с ним на своём сервере
 (Valheim 1.0, декабрь 2026): прогресс ачивок засчитывается, в том числе со *строительством без затрат*.
-Консольные читы (`devcommands`) — другое дело: они отключают ачивки для этого персонажа и мира.
+А вот консольные читы (`devcommands`) отключают ачивки для этого персонажа и мира.
 
 Не нравится? Поменяйте `WORLD_MODIFIERS` в `.env` или удалите строку, чтобы играть в обычную игру.
 
@@ -313,10 +324,13 @@ Not affiliated with Iron Gate or Coffee Stain. Our own files are under the [MIT 
 git clone https://github.com/play4cake/lgsm-valheim-dedicated-playfab-crossplay-vanila.git valheim
 cd valheim
 cp .env.example .env
-nano .env                 # своё название и пароль
-sudo ./setup.sh           # создаст ./data и конфиг LinuxGSM
+nano .env
+sudo ./setup.sh
 docker compose up -d
 ```
+
+- В `.env` впишите своё название и пароль.
+- `setup.sh` создаёт `./data` и конфиг LinuxGSM.
 
 При первом старте игра скачивается (около 2 ГБ). Подождите 5–10 минут.
 
@@ -334,10 +348,13 @@ docker exec -it -u linuxgsm lgsm-valheim ./vhserver details
 
 ```bash
 cp .env.example .env
-nano .env                 # DATA_DIR лучше абсолютный, например /opt/valheim
-sudo ./setup.sh --podman  # ещё и поставит /etc/containers/systemd/lgsm-valheim.container
+nano .env
+sudo ./setup.sh --podman
 sudo systemctl start lgsm-valheim
 ```
+
+- В `.env` впишите название и пароль. Для `DATA_DIR` лучше абсолютный путь, например `/opt/valheim`.
+- `setup.sh --podman` ещё и ставит `/etc/containers/systemd/lgsm-valheim.container`.
 
 После перезагрузки сервер поднимется сам. Логи: `journalctl -u lgsm-valheim -f`.
 
@@ -348,11 +365,11 @@ sudo systemctl start lgsm-valheim
 
 `podman compose up -d` работает с тем же `compose.yaml` (Podman'у для этого нужен `podman-compose` или плагин Docker compose).
 
-Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть, а первая строка загружает `.env` в вашу оболочку:
+Совсем без compose? Это тот же контейнер одной командой. `.env` и `setup.sh` остаются как есть:
 
 ```bash
-sudo ./setup.sh           # создаст ./data и конфиг LinuxGSM, как выше
-set -a; . ./.env; set +a      # тот же .env, что и для compose
+sudo ./setup.sh
+set -a; . ./.env; set +a
 docker run -d --name "${CONTAINER_NAME:-lgsm-valheim}" --restart unless-stopped \
   -p "${PORT:-2456}-${PORT_LAST:-2458}:${PORT:-2456}-${PORT_LAST:-2458}/udp" \
   -v "$(readlink -m "${DATA_DIR:-./data}"):/data" \
@@ -361,6 +378,11 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-valheim}" --restart unless-stopped 
   --stop-timeout 120 --log-opt max-size=2m --log-opt max-file=5 \
   "${IMAGE:-docker.io/gameservermanagers/gameserver:vh}"
 ```
+
+- `setup.sh` создаёт `./data` и конфиг LinuxGSM, как выше.
+- `set -a; . ./.env; set +a` загружает в вашу оболочку тот же `.env`, что и для compose.
+
+Podman, логи и обновление:
 
 - 🦭 **Podman:** та же команда с `sudo podman run`. На системах с SELinux (Fedora, RHEL, Rocky) пишите `/data:Z` вместо `/data`. Контейнер из `podman run` после перезагрузки поднимется сам, только если включён `podman-restart.service`, поэтому для сервера лучше юнит Quadlet выше.
 - 📜 Логи: `docker logs -f lgsm-valheim`. Остановить и удалить: `docker rm -f lgsm-valheim` (игра останется в `DATA_DIR`). Обновить образ: `docker pull` того же образа, `docker rm -f lgsm-valheim` и снова команда выше.
@@ -406,8 +428,8 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-valheim}" --restart unless-stopped 
 
 Миры лежат в `data/.config/unity3d/IronGate/Valheim/worlds_local/`.
 
-- 📤 **Сделать копию:** остановите сервер и скопируйте всю папку `<WORLD_NAME>/`: с Valheim 1.0 мир — это папка
-  со множеством файлов. Мир старой версии — два файла, `<WORLD_NAME>.db` и `<WORLD_NAME>.fwl`.
+- 📤 **Сделать копию:** остановите сервер и скопируйте всю папку `<WORLD_NAME>/`: с Valheim 1.0 мир хранится
+  в папке со множеством файлов. Мир старой версии состоит из двух файлов, `<WORLD_NAME>.db` и `<WORLD_NAME>.fwl`.
 - 📥 **Принести свой мир:** остановите сервер, положите туда папку своего мира (или `.db` и `.fwl` старого мира), впишите
   в `WORLD_NAME` имя папки (или имя файла без расширения), запустите `sudo ./setup.sh` и стартуйте снова.
 - 🗂️ Игра сама хранит копии в той же папке (`BACKUPS`, каждые 2 и 12 часов).
@@ -423,7 +445,7 @@ docker run -d --name "${CONTAINER_NAME:-lgsm-valheim}" --restart unless-stopped 
 | `./vhserver console` | Консоль сервера, выход Ctrl+B, затем D |
 
 Команды запускаются внутри контейнера: `docker exec -it -u linuxgsm lgsm-valheim <команда>`
-(Podman: `podman exec -it -u linuxgsm lgsm-valheim <команда>`).
+(Podman: `sudo podman exec -it -u linuxgsm lgsm-valheim <команда>`).
 
 <a id="ru-problems"></a>
 ## ❓ Если что-то не так
