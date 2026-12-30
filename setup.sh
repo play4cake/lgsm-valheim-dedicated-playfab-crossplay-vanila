@@ -47,6 +47,7 @@ done
 WORLD_MODIFIERS="${WORLD_MODIFIERS:-}"
 [[ "$CROSSPLAY" == 0 || "$CROSSPLAY" == 1 ]] || die "CROSSPLAY must be 0 or 1"
 # Valheim only checks that -crossplay is present (any value means on)
+# shellcheck disable=SC2034  # render() reads it by name
 if [[ "$CROSSPLAY" == 1 ]]; then CROSSPLAY_FLAG="-crossplay"; else CROSSPLAY_FLAG=""; fi
 
 # Valheim refuses to start with a short password or a password that is part of the name
