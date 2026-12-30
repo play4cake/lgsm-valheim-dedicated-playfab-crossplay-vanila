@@ -1,48 +1,67 @@
 ##################################
-# LinuxGSM config for Valheim (vhserver).
-# Rendered by setup.sh from .env. Edit .env and run setup.sh again,
-# don't edit the rendered file by hand: it is overwritten every time.
-# Docs: https://docs.linuxgsm.com/configuration/start-parameters
+# EN: LinuxGSM config for Valheim (vhserver).
+#   Rendered by setup.sh from .env. Edit .env and run setup.sh again,
+#   don't edit the rendered file by hand: it is overwritten every time.
+#   Docs: https://docs.linuxgsm.com/configuration/start-parameters
+# RU: Конфиг LinuxGSM для Valheim (vhserver).
+#   Создаётся скриптом setup.sh из .env. Измените .env и снова запустите setup.sh,
+#   готовый файл вручную не правьте: он каждый раз перезаписывается.
+#   Документация: https://docs.linuxgsm.com/configuration/start-parameters
 ##################################
 
-## Server
-# Name in the server list
+## Server · Сервер
+# EN: Name in the server list
+# RU: Имя в списке серверов
 servername="@SERVER_NAME@"
-# Join password: 5 characters or more, must not be part of the server name
+# EN: Join password: 5 characters or more, must not be part of the server name
+# RU: Пароль для входа: не короче 5 символов, не должен входить в имя сервера
 serverpassword="@SERVER_PASSWORD@"
-# Leave 0.0.0.0 inside a container
+# EN: Leave 0.0.0.0 inside a container
+# RU: Внутри контейнера оставьте 0.0.0.0
 ip="0.0.0.0"
-# Game port. The server also uses port+1 (query) and port+2 (crossplay)
+# EN: Game port. The server also uses port+1 (query) and port+2 (crossplay)
+# RU: Игровой порт. Сервер занимает ещё port+1 (запросы) и port+2 (кроссплей)
 port="@PORT@"
-# World file name (saved as <worldname>.db / .fwl)
+# EN: World file name (saved as <worldname>.db / .fwl)
+# RU: Имя файла мира (сохраняется как <worldname>.db / .fwl)
 worldname="@WORLD_NAME@"
-# 1 = show in the public list, 0 = hidden (join by IP or join code)
+# EN: 1 = show in the public list, 0 = hidden (join by IP or join code)
+# RU: 1 = показывать в общем списке, 0 = скрыт (вход по IP или по коду)
 public="@PUBLIC@"
-# Where worlds are saved
+# EN: Where worlds are saved
+# RU: Где сохраняются миры
 savedir="$HOME/.config/unity3d/IronGate/Valheim"
-# Extra log file (empty = off, console log is kept by LinuxGSM anyway)
+# EN: Extra log file (empty = off, console log is kept by LinuxGSM anyway)
+# RU: Дополнительный файл журнала (пусто = выключен, журнал консоли LinuxGSM ведёт в любом случае)
 logFile=""
-# Autosave interval, seconds
+# EN: Autosave interval, seconds
+# RU: Интервал автосохранения, секунды
 saveinterval="@SAVE_INTERVAL@"
-# World backups made by the game itself
+# EN: World backups made by the game itself
+# RU: Резервные копии мира, которые делает сама игра
 backups="@BACKUPS@"
 backupshort="@BACKUP_SHORT@"
 backuplong="@BACKUP_LONG@"
-# Unique id if you run more than one server on the host
+# EN: Unique id if you run more than one server on the host
+# RU: Уникальный номер, если на хосте больше одного сервера
 instanceid="1"
-# World modifiers (same as "Custom" in the world menu)
+# EN: World modifiers (same as "Custom" in the world menu)
+# RU: Модификаторы мира (то же, что «Custom» в меню мира)
 worldmodifiers="@WORLD_MODIFIERS@"
-# 1 = crossplay through PlayFab (Steam + Xbox/Game Pass/Microsoft Store), 0 = Steam only
+# EN: 1 = crossplay through PlayFab (Steam + Xbox/Game Pass/Microsoft Store), 0 = Steam only
+# RU: 1 = кроссплей через PlayFab (Steam + Xbox/Game Pass/Microsoft Store), 0 = только Steam
 crossplay="@CROSSPLAY@"
-# Valheim only checks that "-crossplay" is present, its value is ignored, so the flag is added only for 1
+# EN: Valheim only checks that "-crossplay" is present, its value is ignored, so the flag is added only for 1
+# RU: Valheim проверяет только наличие "-crossplay", значение не читает, поэтому флаг добавляется только при 1
 crossplayflag="@CROSSPLAY_FLAG@"
 
 startparameters="-name '${servername}' -password ${serverpassword} -port ${port} -world ${worldname} -public ${public} -savedir '${savedir}' -saveinterval ${saveinterval} -backups ${backups} -backupshort ${backupshort} -backuplong ${backuplong} ${crossplayflag} -instanceid ${instanceid} ${logFile:+ -logFile '${logFile}'} ${worldmodifiers:+ ${worldmodifiers}}"
 
-## LinuxGSM
+## LinuxGSM · Настройки LinuxGSM
 stats="off"
 displayip="0.0.0.0"
-# Update the game on every start (plus the hourly update check inside the image)
+# EN: Update the game on every start (plus the hourly update check inside the image)
+# RU: Обновлять игру при каждом запуске (плюс ежечасная проверка обновлений внутри образа)
 updateonstart="on"
 consolelogging="on"
 logdays="@LOG_DAYS@"
@@ -51,12 +70,13 @@ ansi="on"
 sleeptime="0.5"
 steammaster="true"
 
-## Query
-# With crossplay the server does not answer Steam (A2S) queries, it registers in PlayFab instead
+## Query · Запросы
+# EN: With crossplay the server does not answer Steam (A2S) queries, it registers in PlayFab instead
+# RU: С кроссплеем сервер не отвечает на запросы Steam (A2S), вместо этого он регистрируется в PlayFab
 querymode="1"
 querytype="PlayFab"
 
-## Game details, do not edit
+## Game details, do not edit · Сведения об игре, не менять
 gamename="Valheim"
 engine="unity3d"
 glibc="2.29"

@@ -1,8 +1,8 @@
-# real settings (passwords) stay local
+# real settings (passwords) stay local · настоящие настройки (пароли) остаются на месте
 .env
-# server files, worlds, logs
+# server files, worlds, logs · файлы сервера, миры, журналы
 data/
-# editor and OS files
+# editor and OS files · файлы редакторов и системы
 .DS_Store
 Thumbs.db
 .vscode/
